@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy_primary">#144272</color>
+    <color name="navy_dark">#0A2647</color>
+    <color name="slate_blue">#6C7AE0</color>
+    <color name="periwinkle_card">#7582E6</color>
+    <color name="sky_tint">#E8F1FA</color>
+    <color name="bg_light">#F8FAFC</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_dark">#0F172A</color>
+    <color name="text_muted">#64748B</color>
+    <color name="border_gray">#CBD5E1</color>
+
+    <!-- Priority Colors -->
+    <color name="high_bg">#FEE2E2</color>
+    <color name="high_text">#DC2626</color>
+    <color name="med_bg">#E0E7FF</color>
+    <color name="med_text">#4338CA</color>
+    <color name="low_bg">#DCFCE7</color>
+    <color name="low_text">#15803D</color>
+</resources>
