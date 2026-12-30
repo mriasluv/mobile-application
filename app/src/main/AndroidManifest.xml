@@ -20,8 +20,12 @@
             </intent-filter>
         </activity>
 
+        <activity android:name=".SignUpActivity" android:exported="false" />
         <activity android:name=".MainActivity" android:exported="false" />
         <activity android:name=".AddTaskActivity" android:exported="false" />
+        <activity android:name=".TaskDetailActivity" android:exported="false" />
+        <activity android:name=".ProfileActivity" android:exported="false" />
+        <activity android:name=".CalendarStatsActivity" android:exported="false" />
         <activity android:name=".NotesActivity" android:exported="false" />
 
         <receiver

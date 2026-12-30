@@ -87,7 +87,7 @@ public class AddTaskActivity extends AppCompatActivity {
 
                         selectedDueMillis = calendar.getTimeInMillis();
                         SimpleDateFormat sdf = new SimpleDateFormat("dd MMM yyyy, hh:mm a", Locale.getDefault());
-                        tvSelectedDateTime.setText("Deadline: " + sdf.format(calendar.getTime()));
+                        tvSelectedDateTime.setText(getString(R.string.deadline_label, sdf.format(calendar.getTime())));
                     }, calendar.get(Calendar.HOUR_OF_DAY), calendar.get(Calendar.MINUTE), false).show();
                 },
                 calendar.get(Calendar.YEAR),
@@ -124,7 +124,7 @@ public class AddTaskActivity extends AppCompatActivity {
         String taskId = String.valueOf(System.currentTimeMillis());
 
         try {
-            DatabaseReference dbRef = FirebaseDatabase.getInstance().getReference("tasktrack_tasks");
+            DatabaseReference dbRef = FirebaseDatabase.getInstance().getReference("task track_tasks");
             String pushKey = dbRef.push().getKey();
             if (pushKey != null) {
                 taskId = pushKey;

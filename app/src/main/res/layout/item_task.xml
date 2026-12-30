@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/cardTaskItem"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -12,48 +13,64 @@
     app:cardCornerRadius="14dp"
     app:cardElevation="0dp"
     app:strokeColor="#E2E8F0"
-    app:strokeWidth="1dp">
+    app:strokeWidth="1dp"
+    tools:ignore="CoveredBySystemUI">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="14dp">
+        android:minHeight="48dp"
+        android:padding="14dp"
+        tools:ignore="CoveredBySystemUI">
 
         <CheckBox
-            android:id="@+id/cbTaskDone"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minWidth="0dp"
-            android:minHeight="0dp"
+            android:id="@+id/cbTaskCompleted"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/mark_as_completed"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="CoveredBySystemUI,TouchTargetSizeCheck" />
 
         <TextView
             android:id="@+id/tvTaskTitle"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="8dp"
             android:layout_marginEnd="8dp"
-            android:text="Submit Lab Report"
+            android:text="@string/task_title_sample"
             android:textColor="#0F172A"
             android:textSize="15sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toStartOf="@id/tvPriorityBadge"
-            app:layout_constraintStart_toEndOf="@id/cbTaskDone"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintStart_toEndOf="@id/cbTaskCompleted"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="CoveredBySystemUI" />
 
         <TextView
             android:id="@+id/tvTaskMeta"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Today • 9:00 PM"
+            android:text="@string/task_meta_sample"
             android:textColor="#64748B"
             android:textSize="12sp"
             app:layout_constraintEnd_toEndOf="@id/tvTaskTitle"
             app:layout_constraintStart_toStartOf="@id/tvTaskTitle"
             app:layout_constraintTop_toBottomOf="@id/tvTaskTitle" />
+
+        <TextView
+            android:id="@+id/tvChecklistSummary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#3B82F6"
+            android:textSize="11sp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="@id/tvTaskTitle"
+            app:layout_constraintStart_toStartOf="@id/tvTaskTitle"
+            app:layout_constraintTop_toBottomOf="@id/tvTaskMeta" />
 
         <TextView
             android:id="@+id/tvPriorityBadge"
@@ -62,13 +79,14 @@
             android:background="#FEE2E2"
             android:paddingHorizontal="10dp"
             android:paddingVertical="4dp"
-            android:text="High"
-            android:textColor="#DC2626"
+            android:text="@string/high"
+            android:textColor="#991B1B"
             android:textSize="11sp"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:ignore="CoveredBySystemUI" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

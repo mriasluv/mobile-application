@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF"
@@ -8,20 +9,21 @@
 
     <ImageButton
         android:id="@+id/btnBack"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Back"
+        android:contentDescription="@string/back"
         android:src="@android:drawable/ic_menu_revert"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:tint="#0F172A" />
+        app:tint="#0F172A"
+        tools:ignore="TouchTargetSizeCheck" />
 
     <TextView
         android:id="@+id/tvDetailTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Task Details"
+        android:text="@string/task_details"
         android:textColor="#0F172A"
         android:textSize="18sp"
         android:textStyle="bold"
@@ -35,19 +37,22 @@
         style="@style/Widget.Material3.Button.TextButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Edit"
+        android:minWidth="48dp"
+        android:minHeight="48dp"
+        android:text="@string/edit"
         android:textAllCaps="false"
         android:textColor="#164A8A"
         app:layout_constraintBottom_toBottomOf="@id/btnBack"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@id/btnBack" />
+        app:layout_constraintTop_toTopOf="@id/btnBack"
+        tools:ignore="TouchTargetSizeCheck" />
 
     <com.google.android.material.checkbox.MaterialCheckBox
         android:id="@+id/cbCompleted"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
-        android:text="Mark as completed"
+        android:text="@string/mark_as_completed"
         android:textColor="#0F172A"
         android:textSize="14sp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -60,7 +65,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:hint="Task title"
+        android:hint="@string/task_title_hint"
         app:boxCornerRadiusBottomEnd="12dp"
         app:boxCornerRadiusBottomStart="12dp"
         app:boxCornerRadiusTopEnd="12dp"
@@ -83,7 +88,7 @@
         android:layout_width="0dp"
         android:layout_height="120dp"
         android:layout_marginTop="12dp"
-        android:hint="Description"
+        android:hint="@string/description_hint"
         app:boxCornerRadiusBottomEnd="12dp"
         app:boxCornerRadiusBottomStart="12dp"
         app:boxCornerRadiusTopEnd="12dp"
@@ -119,7 +124,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Due Date"
+            android:text="@string/due_date"
             android:textColor="#0F172A"
             android:textSize="15sp" />
 
@@ -127,7 +132,7 @@
             android:id="@+id/tvSelectedDate"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Today • 9:00 PM"
+            android:text="@string/task_meta_sample"
             android:textColor="#64748B"
             android:textSize="14sp" />
     </LinearLayout>
@@ -158,7 +163,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Priority"
+            android:text="@string/priority"
             android:textColor="#0F172A"
             android:textSize="15sp" />
 
@@ -166,8 +171,8 @@
             android:id="@+id/tvSelectedPriority"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="High"
-            android:textColor="#DC2626"
+            android:text="@string/high"
+            android:textColor="#991B1B"
             android:textSize="14sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -198,7 +203,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Tag / Course"
+            android:text="@string/tag_course"
             android:textColor="#0F172A"
             android:textSize="15sp" />
 
@@ -206,7 +211,7 @@
             android:id="@+id/tvSelectedTag"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="DAT 21503"
+            android:text="@string/sample_course"
             android:textColor="#64748B"
             android:textSize="14sp" />
     </LinearLayout>
@@ -227,9 +232,9 @@
             android:layout_height="52dp"
             android:layout_marginEnd="10dp"
             android:layout_weight="1"
-            android:text="Delete"
+            android:text="@string/delete"
             android:textAllCaps="false"
-            android:textColor="#DC2626"
+            android:textColor="#B91C1C"
             app:cornerRadius="10dp"
             app:strokeColor="#FCA5A5" />
 
@@ -238,7 +243,7 @@
             android:layout_width="0dp"
             android:layout_height="52dp"
             android:layout_weight="1.4"
-            android:text="Save"
+            android:text="@string/save"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
             android:textStyle="bold"

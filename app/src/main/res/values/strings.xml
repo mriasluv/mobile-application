@@ -1,3 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">taskTrack</string>
+
+    <!-- Login Activity -->
+    <string name="tasktrack_logo">TaskTrack Logo</string>
+    <string name="login_app_title">TaskTrack</string>
+    <string name="welcome_back">Welcome Back!</string>
+    <string name="sign_in_to_continue">Sign in to continue to your student portal</string>
+    <string name="email_address">Student Email / Name</string>
+    <string name="password">Password</string>
+    <string name="login">Login</string>
+    <string name="or">OR</string>
+    <string name="continue_as_student">Continue as Guest Student</string>
+    <string name="dont_have_account">Don\'t have an account? </string>
+    <string name="sign_up">Sign Up</string>
+    <string name="create_account">Create Account</string>
+    <string name="sign_up_subtitle">Sign up to start tracking your academic tasks</string>
+    <string name="full_name_hint">Full Name</string>
+    <string name="confirm_password">Confirm Password</string>
+    <string name="already_have_account">Already have an account? </string>
+    <string name="sign_in">Sign In</string>
+    <string name="register_success">Account registered successfully!</string>
+    <string name="passwords_dont_match">Passwords do not match</string>
+    <string name="user_already_exists">Account with this email already exists</string>
+
+    <!-- Main Activity -->
+    <string name="greeting_hello_student">Hello, Student!</string>
+    <string name="greeting_format">Hello, %1$s!</string>
+    <string name="main_subtitle">Track your academic tasks efficiently</string>
+    <string name="completion_progress">Completion Progress</string>
+    <string name="progress_percent_default">0%</string>
+    <string name="progress_count_default">0 / 0 Tasks Completed</string>
+    <string name="progress_count_format">%1$d / %2$d Tasks Completed</string>
+    <string name="progress_percent_format">%1$d%%</string>
+    <string name="add_task">Add Task</string>
+    <string name="quick_notes">Quick Notes</string>
+    <string name="academic_tasks">Academic Tasks</string>
+
+    <!-- Add Task Activity -->
+    <string name="add_new_task">Add New Task</string>
+    <string name="task_title_hint">Task title&#8230;</string>
+    <string name="description_hint">Description (Optional)&#8230;</string>
+    <string name="course_tag_hint">Course Tag (e.g. DAT 21503)&#8230;</string>
+    <string name="due_date">Due Date</string>
+    <string name="select_date">Select Date &amp; Time</string>
+    <string name="priority">Priority</string>
+    <string name="tag_course">Tag / Course</string>
+    <string name="checklist">Checklist</string>
+    <string name="add_step_hint">Add a checklist step&#8230;</string>
+    <string name="add_step">Add Step</string>
+    <string name="save_task">Save Task</string>
+    <string name="deadline_label">Deadline: %1$s</string>
+    <string name="no_deadline_selected">No deadline selected</string>
+
+    <!-- Notes Activity -->
+    <string name="notes_title">Quick Notes</string>
+    <string name="note_course_hint">Course (Optional)</string>
+    <string name="note_content_hint">Write your note here&#8230;</string>
+    <string name="save_note">Save Note</string>
+    <string name="no_notes_yet">No notes yet.</string>
+
+    <!-- Item Task -->
+    <string name="task_title_sample">Submit Lab Report</string>
+    <string name="task_meta_sample">Today • 9:00 PM</string>
+    <string name="high">High</string>
+    <string name="medium">Medium</string>
+    <string name="low">Low</string>
+    <string name="sample_course">DAT 21503</string>
+    <string name="checklist_summary_format">Checklist: %1$d/%2$d steps</string>
+
+    <!-- Profile Activity -->
+    <string name="student_profile">Student Profile</string>
+    <string name="full_name">Full Name</string>
+    <string name="matric_no_course">Matric No. / Course</string>
+    <string name="deadline_reminders">Deadline Reminders (Alarm Manager)</string>
+    <string name="save_profile">Save Profile</string>
+    <string name="sign_out">Sign Out</string>
+
+    <!-- Calendar & Stats -->
+    <string name="calendar_stats">Calendar &amp; Stats</string>
+    <string name="completion_rate">Completion Rate</string>
+    <string name="due_this_week">Due This Week</string>
+    <string name="deadlines_on_selected_date">Deadlines on Selected Date</string>
+    <string name="rate_sample">75%</string>
+    <string name="due_tasks_sample">5 Tasks</string>
+
+    <!-- Task Details -->
+    <string name="back">Back</string>
+    <string name="task_details">Task Details</string>
+    <string name="edit">Edit</string>
+    <string name="mark_as_completed">Mark as completed</string>
+    <string name="delete">Delete</string>
+    <string name="save">Save</string>
 </resources>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F8FAFC">
@@ -15,13 +16,31 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Calendar &amp; Stats"
-                android:textColor="#0F172A"
-                android:textSize="22sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/back"
+                    android:src="@android:drawable/ic_menu_revert"
+                    app:tint="#0F172A"
+                    tools:ignore="TouchTargetSizeCheck" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/calendar_stats"
+                    android:textColor="#0F172A"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
@@ -64,7 +83,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Completion Rate"
+                            android:text="@string/completion_rate"
                             android:textColor="#64748B"
                             android:textSize="12sp" />
 
@@ -73,7 +92,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="75%"
+                            android:text="@string/rate_sample"
                             android:textColor="#164A8A"
                             android:textSize="24sp"
                             android:textStyle="bold" />
@@ -99,7 +118,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Due This Week"
+                            android:text="@string/due_this_week"
                             android:textColor="#64748B"
                             android:textSize="12sp" />
 
@@ -108,7 +127,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:text="5 Tasks"
+                            android:text="@string/due_tasks_sample"
                             android:textColor="#0F172A"
                             android:textSize="24sp"
                             android:textStyle="bold" />
@@ -117,10 +136,11 @@
             </LinearLayout>
 
             <TextView
+                android:id="@+id/tvSelectedDateHeader"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:text="Deadlines on Selected Date"
+                android:text="@string/deadlines_on_selected_date"
                 android:textColor="#0F172A"
                 android:textSize="16sp"
                 android:textStyle="bold" />

@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:paddingBottom="28dp">
 
-        <!-- Dekorasi wave atas (ikut proposal) -->
+        <!-- Decoration top wave (follow proposal) -->
         <ImageView
             android:id="@+id/ivTopWave"
             android:layout_width="0dp"

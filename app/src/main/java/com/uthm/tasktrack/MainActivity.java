@@ -6,6 +6,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -50,18 +51,23 @@ public class MainActivity extends AppCompatActivity {
         RecyclerView rvTasks = findViewById(R.id.rvTasks);
         MaterialButton btnAddTask = findViewById(R.id.btnAddTask);
         MaterialButton btnOpenNotes = findViewById(R.id.btnOpenNotes);
+        MaterialButton btnOpenCalendar = findViewById(R.id.btnOpenCalendar);
+        ImageButton btnHeaderCalendar = findViewById(R.id.btnHeaderCalendar);
+        ImageButton btnHeaderProfile = findViewById(R.id.btnHeaderProfile);
 
-        SharedPreferences prefs = getSharedPreferences("TaskTrackPrefs", MODE_PRIVATE);
-        String studentName = getIntent().getStringExtra("student_name");
-        if (studentName == null || studentName.isEmpty()) {
-            studentName = prefs.getString("student_name", "Student");
-        }
-        tvGreeting.setText("Hello, " + studentName + "!");
+        updateGreeting();
 
         localStorage = new LocalStorageManager(this);
 
         rvTasks.setLayoutManager(new LinearLayoutManager(this));
         taskAdapter = new TaskAdapter(taskList, new TaskAdapter.OnTaskActionListener() {
+            @Override
+            public void onTaskClick(TaskItem task) {
+                Intent intent = new Intent(MainActivity.this, TaskDetailActivity.class);
+                intent.putExtra("task_id", task.getId());
+                startActivity(intent);
+            }
+
             @Override
             public void onTaskCompletedChanged(TaskItem task, boolean isCompleted) {
                 localStorage.updateTaskCompleted(task.getId(), isCompleted);
@@ -96,14 +102,36 @@ public class MainActivity extends AppCompatActivity {
         btnAddTask.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, AddTaskActivity.class)));
         btnOpenNotes.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, NotesActivity.class)));
 
+        if (btnOpenCalendar != null) {
+            btnOpenCalendar.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, CalendarStatsActivity.class)));
+        }
+        if (btnHeaderCalendar != null) {
+            btnHeaderCalendar.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, CalendarStatsActivity.class)));
+        }
+        if (btnHeaderProfile != null) {
+            btnHeaderProfile.setOnClickListener(v -> startActivity(new Intent(MainActivity.this, ProfileActivity.class)));
+        }
+
         initFirebaseTasksListener();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        updateGreeting();
         if (localStorage != null) {
             loadLocalTasks();
+        }
+    }
+
+    private void updateGreeting() {
+        SharedPreferences prefs = getSharedPreferences("TaskTrackPrefs", MODE_PRIVATE);
+        String studentName = getIntent().getStringExtra("student_name");
+        if (studentName == null || studentName.isEmpty()) {
+            studentName = prefs.getString("student_name", "Student");
+        }
+        if (tvGreeting != null) {
+            tvGreeting.setText(getString(R.string.greeting_format, studentName));
         }
     }
 
@@ -140,11 +168,11 @@ public class MainActivity extends AppCompatActivity {
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {
-                    // Kekalkan senarai lokal jika akses Firebase disekat atau belum aktif
+                    // Keep local list if Firebase is blocked or offline
                 }
             });
         } catch (Exception ignored) {
-            // Kekalkan senarai lokal jika google-services.json belum dipasang
+            // Keep local list if google-services.json is not present
         }
     }
 
@@ -156,8 +184,8 @@ public class MainActivity extends AppCompatActivity {
         }
 
         int percent = total > 0 ? (completed * 100) / total : 0;
-        tvProgressPercent.setText(percent + "%");
-        tvProgressCount.setText(completed + " / " + total + " Tasks Completed");
+        tvProgressPercent.setText(getString(R.string.progress_percent_format, percent));
+        tvProgressCount.setText(getString(R.string.progress_count_format, completed, total));
         progressBarTasks.setProgress(percent, true);
     }
 

@@ -18,6 +18,7 @@ import java.util.Locale;
 public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder> {
 
     public interface OnTaskActionListener {
+        void onTaskClick(TaskItem task);
         void onTaskCompletedChanged(TaskItem task, boolean isCompleted);
         void onTaskLongClickDelete(TaskItem task);
     }
@@ -54,7 +55,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         String dueText = task.getDueDateMillis() > 0
                 ? dateFormat.format(new Date(task.getDueDateMillis()))
                 : "No deadline";
-        holder.tvMeta.setText(course + " • " + dueText);
+        holder.tvMeta.setText(String.format(Locale.getDefault(), "%s • %s", course, dueText));
 
         int totalChecks = task.getChecklist() != null ? task.getChecklist().size() : 0;
         if (totalChecks > 0) {
@@ -63,7 +64,8 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
                 if (item.isCompleted()) doneChecks++;
             }
             holder.tvChecklistSummary.setVisibility(View.VISIBLE);
-            holder.tvChecklistSummary.setText("Checklist: " + doneChecks + "/" + totalChecks + " steps");
+            holder.tvChecklistSummary.setText(holder.itemView.getContext().getString(
+                    R.string.checklist_summary_format, doneChecks, totalChecks));
         } else {
             holder.tvChecklistSummary.setVisibility(View.GONE);
         }
@@ -77,6 +79,8 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             listener.onTaskCompletedChanged(task, isChecked);
         });
 
+        holder.itemView.setOnClickListener(v -> listener.onTaskClick(task));
+
         holder.itemView.setOnLongClickListener(v -> {
             listener.onTaskLongClickDelete(task);
             return true;
@@ -88,11 +92,11 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         return taskList.size();
     }
 
-    static class TaskViewHolder extends RecyclerView.ViewHolder {
+    public static class TaskViewHolder extends RecyclerView.ViewHolder {
         CheckBox cbCompleted;
         TextView tvTitle, tvMeta, tvChecklistSummary, tvPriority;
 
-        TaskViewHolder(@NonNull View itemView) {
+        public TaskViewHolder(@NonNull View itemView) {
             super(itemView);
             cbCompleted = itemView.findViewById(R.id.cbTaskCompleted);
             tvTitle = itemView.findViewById(R.id.tvTaskTitle);
